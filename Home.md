@@ -2,8 +2,12 @@
 npm install <module> : 이 모듈을 부품으로 사용
 npm install <module> -g : 이 모듈을 독립적으로 사용
 npm install <module> --save : 이 프로젝트의 의존성을 명시하여 이 프로젝트의 패키지를 쉽게 가져올 수 있다.
-
 npm init -> npm상에서 현재의 디렉토리를 패키지로 지정, 초기화 (다른 사람도 npm으로 이것을 쉽게 다운받을 수 있다)
+
+## 기본 문법
+app.get('/', function(req, res) {
+res.send('Hello');
+});
 
 ## callback function
 callback function : 사용자에 의해 호출되는 것이 아닌 특정 함수에서 호출돼 필요시 코드 내에서 사용되는 함수
@@ -43,8 +47,13 @@ tab : pug는 안에 있다는걸 표현하기 위해 tab 표시 해줘야한다~
 - : 자바스크립트 사용
 
 ##Query String
-: <url>?<정보>
+: <url>?<변수>
+req.query.<변수> 으로 접근
+res.send(req.query.<변수> + req.query.<변수>); 이렇게 추가 가능
 
-
+##Semantic URL
+: query string 없애고 / 추가된다
+app.get('/topic/:<변수>/:<변수>', function(req, res)
+req.params.<변수> 으로 접근
 
 
