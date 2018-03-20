@@ -18,7 +18,7 @@ callback function : 사용자에 의해 호출되는 것이 아닌 특정 함수
 
 javascript, npm, router(중개자) <= node.js, module, controller(연결을 도와줌)
 
-##정적, 동적 서비스
+## 정적, 동적 서비스
 app.use(express.static('public'))
 : public 폴더 안의 정적인 파일을 이용할 수 있다.
 
@@ -28,7 +28,7 @@ html에는 이미 화면에 표시된 코드를 동적으로 바꿀 수 있는 �
 정적인 파일의 경우에는 요청이 들어올 때 마다 새로고침만 하면 적용된다.
 동적인 파일은 노드application을 다시 껐다 켜야 적용된다.
 
-##Template Engine
+## Template Engine
 < >, </ > 안써도 된다. 
 
 설치 (이전 버전은 jade)
@@ -46,12 +46,12 @@ tab : pug는 안에 있다는걸 표현하기 위해 tab 표시 해줘야한다~
 줄바꿈 : 새로운 태그가 된다.
 - : 자바스크립트 사용
 
-##Query String
+## Query String
 : <url>?<변수>
 req.query.<변수> 으로 접근
 res.send(req.query.<변수> + req.query.<변수>); 이렇게 추가 가능
 
-##Semantic URL
+## Semantic URL
 : query string 없애고 / 추가된다
 app.get('/topic/:<변수>/:<변수>', function(req, res)
 req.params.<변수> 으로 접근
