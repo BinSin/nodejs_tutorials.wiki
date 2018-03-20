@@ -13,3 +13,38 @@ callback function : 사용자에 의해 호출되는 것이 아닌 특정 함수
 동기 실행은 순서대로 실행, 비동기 실행은 중간에 비동기함수가 있으면 그 다음것이 먼저 실행될 수 있다.
 
 javascript, npm, router(중개자) <= node.js, module, controller(연결을 도와줌)
+
+##정적, 동적 서비스
+app.use(express.static('public'))
+: public 폴더 안의 정적인 파일을 이용할 수 있다.
+
+html에는 이미 화면에 표시된 코드를 동적으로 바꿀 수 있는 능력이 없다.
+
+차이
+정적인 파일의 경우에는 요청이 들어올 때 마다 새로고침만 하면 적용된다.
+동적인 파일은 노드application을 다시 껐다 켜야 적용된다.
+
+##Template Engine
+< >, </ > 안써도 된다. 
+
+설치 (이전 버전은 jade)
+npm install pug --save
+
+app.set('view engine', 'pug');
+app.set('views', './views');
+app.get('/template', function(req, res) {
+  res.render('temp', {time: Date()});
+});
+template으로 들어오면 temp라는 파일을 pug문법으로 해석한 후에 사용자에게 response 해준다.
+render안서 객체를 만들어 변수를 전달해 줄 수 있다.
+
+tab : pug는 안에 있다는걸 표현하기 위해 tab 표시 해줘야한다~
+줄바꿈 : 새로운 태그가 된다.
+- : 자바스크립트 사용
+
+##Query String
+: <url>?<정보>
+
+
+
+
