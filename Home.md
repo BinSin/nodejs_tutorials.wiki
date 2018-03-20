@@ -56,4 +56,19 @@ res.send(req.query.<변수> + req.query.<변수>); 이렇게 추가 가능
 app.get('/topic/:<변수>/:<변수>', function(req, res)
 req.params.<변수> 으로 접근
 
+## Post
+default는 get -> url 방식으로 전달 --- app.get()
+
+post -> body객체 -> property만들고 값을 넣음 -> 사용자에게 전달 --- app.post()
+
+
+body-parser : post방식으로 전송된 데이터를 애플리케이션에서 사용할 수 있록록 하는 확장기능 모듈e
+-> expressjs.com 에 검색
+ex ) var title = req.body.title;
+이런 방식으로 사용 가능
+
+
+
+
+
 
