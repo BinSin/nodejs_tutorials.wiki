@@ -62,13 +62,70 @@ default는 get -> url 방식으로 전달 --- app.get()
 post -> body객체 -> property만들고 값을 넣음 -> 사용자에게 전달 --- app.post()
 
 
-body-parser : post방식으로 전송된 데이터를 애플리케이션에서 사용할 수 있록록 하는 확장기능 모듈e
+body-parser : post방식으로 전송된 데이터를 애플리케이션에서 사용할 수 있록록 하는 확장기능 모듈
 -> expressjs.com 에 검색
 ex ) var title = req.body.title;
 이런 방식으로 사용 가능
 
+## Watcher - Superviser
+npm install supervisor -g
+: -g (전역)
 
+## 파일 쓰기
+var fs = require('fs'); // 파일 시스템 모듈 가져오기
+app.post('/topic', function(req, res){
+  var title = req.body.title;
+  var description = req.body.description;
+  fs.writeFile('data/' + title, description, function(err) {
+    if(err) {
+      console.log(err); // 상세한 에러를 사용자에게 알려주면 위험하다(해킹에 위험).
+      res.status(500).send('Internal Server Error'); // 오류를 기계들에게 알려줌
+    }
+    res.send('Success!!');
+  });
+});
 
+## 피일 읽기
+app.get(['/topic', '/topic/:id'], function(req, res){ // 배열로 url 담음
+  fs.readdir('data', function(err, files){ // /files : data 안의 파일들이 배열로 담김
+    if(err) {
+      console.log(err);
+      res.status(500).send('Internal Server Error');
+    }
+    var id = req.params.id;
+    // id 값이 있을 때
+    if(id) {
+      fs.readFile('data/' + id, 'utf8', function(err, data) {
+        if(err){
+          console.log(err);
+          res.status(500).send('Internal Serval Error');
+        }
+        res.render('view', {topics: files, title: id, description: data});
+      });
+    }
+    // id 값이 없을 때
+    else {
+      res.render('view', {topics: files, title: 'Welcome', description: 'Hello, JavaScript for server.'}); // 주입하고자 하는 내용을 객체에 전달
+    }
+  });
+});
 
+## 파일 업로드
+multer 모듈 사용
+var multer = require('multer');
+var _storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, 'uploads/') // callback 함수
+  },
+  filename: function (req, file, cb) {
+    cb(null, file.originalname)
+  }
+})
+// var upload = multer({ dest: 'uploads/' }); // uploads/ : 저장될 장소
+var upload = multer({ storage: _storage }); // storage : 사용자가 지정한 이름 사용
 
+app.post('/upload', upload.single('userfile'),function(req, res){ //single('userfile') : req 객체 안에 file property(사용자가 전송한 파일 정보)를 넣어준다.
+  res.send('Uploaded : '  + req.file.filename);
+})
 
+app.use('/user', express.static('uploads')); // 업로드 파일에 접근(정적이므로 이것을 사용)
