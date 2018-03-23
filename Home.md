@@ -129,3 +129,20 @@ app.post('/upload', upload.single('userfile'),function(req, res){ //single('user
 })
 
 app.use('/user', express.static('uploads')); // 업로드 파일에 접근(정적이므로 이것을 사용)
+
+## OrientDB
+var OrientDB = require('orientjs'); // orientjs 모듈 등록
+var server = OrientDB({
+  host: 'localhost',
+  port: 2424,
+  username: 'root',
+  password: '1234'
+});
+var db = server.use('o22'); // db사용
+
+pug 에서는
+1. | : 특정 헤더 주지 않고 글을 쓸 수 있다.
+2. if문이 가능하다.
+3. - : - 뒤는 javascript 언어로 처리된다.
+ -> encodeURIComponent(topic['@rid'])
+    escape : url 에서 특수문자를 사용하면 안되므로 다른 문자로 바꿔준다.
