@@ -149,7 +149,7 @@ var db = server.use('o22'); // db사용 <br/>
 pug 에서는 <br/>
 1. | : 특정 헤더 주지 않고 글을 쓸 수 있다. <br/>
 2. if문이 가능하다. <br/>
-3. - : 이것의 뒤는 javascript 언어로 처리된다. <br/>
+3. \- : 이것의 뒤는 javascript 언어로 처리된다. <br/>
  -> encodeURIComponent(topic['@rid']) <br/>
     escape : url 에서 특수문자를 사용하면 안되므로 다른 문자로 바꿔준다. <br/>
 
